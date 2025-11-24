@@ -1,23 +1,18 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import LoginForm from './components/LoginForm';
+import Dashboard from './components/Dashboard';
 
 function App() {
+  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ maxWidth: 400, margin: '40px auto', fontFamily: 'sans-serif' }}>
+      <h1>Redux + JWT Demo</h1>
+      <p style={{ fontSize: 14, color: '#555' }}>
+        Simple demo of Redux state + fake JWT token.
+      </p>
+      {isAuthenticated ? <Dashboard /> : <LoginForm />}
     </div>
   );
 }
